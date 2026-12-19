@@ -25,7 +25,12 @@ nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.95rem}
 nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}
 button.theme{font:inherit;font-size:.9rem;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.35rem .8rem;cursor:pointer}
 .hero{padding:3.5rem 0 2.5rem}
-.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 1.2rem;max-width:12ch}
+.hero h1{font-size:clamp(2.4rem,7.5vw,5rem);line-height:1;letter-spacing:-.035em;font-weight:800;margin:0 0 1.2rem;max-width:14ch}
+.hero h1 .w{display:inline-block}
+.hero h1 .c{visibility:hidden}
+.hero h1 .c.on{visibility:visible}
+.hero h1 .c.cur{background:linear-gradient(var(--sig),var(--sig)) right/.07em 100% no-repeat;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{background-size:0 100%}}
 .hero p.lead{font-size:1.25rem;max-width:34rem;color:var(--mute);margin:0 0 1.4rem}
 .hero code{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem;font:500 .95rem ui-monospace,Menlo,Consolas,monospace}
 .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
@@ -89,7 +94,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem;border-top:1px soli
 
 <main>
 <div class="hero">
-<h1>Luiz Fernando Pinagé</h1>
+<h1 id="nome" aria-label="Luiz Fernando Pinagé Coutinho">Luiz Fernando Pinagé Coutinho</h1>
 <p class="lead">Desenvolvedor Full Stack em Manaus. Construo APIs, microserviços e sistemas web para indústria, logística e segurança pública, e hoje coloco IA para prever a chegada de contêineres.</p>
 <code>( )=&gt;{console.log('Olá, sou Fernando')}</code>
 <div class="cta"><a class="btn main" href="#contato">Falar comigo</a><a class="btn" href="https://github.com/Fernandopinage" rel="noopener">Ver GitHub</a></div>
@@ -197,6 +202,21 @@ function label(){btn.textContent=dark()?'Tema claro':'Tema escuro'}
 btn.addEventListener('click',function(){var n=dark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label()});
 label();
 document.getElementById('y').textContent=new Date().getFullYear();
+var h=document.getElementById('nome');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+var txt=h.textContent,chars=[],words=txt.split(' ');h.textContent='';
+words.forEach(function(w,i){var s=document.createElement('span');s.className='w';s.setAttribute('aria-hidden','true');
+w.split('').forEach(function(c){var k=document.createElement('span');k.className='c';k.textContent=c;s.appendChild(k);chars.push(k)});
+h.appendChild(s);if(i<words.length-1)h.appendChild(document.createTextNode(' '))});
+var n=0,prev=null;
+(function step(){
+if(prev)prev.classList.remove('cur');
+if(n>=chars.length){return}
+var k=chars[n++];k.classList.add('on','cur');prev=k;
+if(n>=chars.length){setTimeout(function(){k.classList.remove('cur')},3000);return}
+setTimeout(step,70+Math.random()*90);
+})();
+}
 })();
 </script>
 </body>
