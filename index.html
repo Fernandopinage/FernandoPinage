@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luiz Fernando Pinagé Coutinho · Desenvolvedor Full Stack</title>
+<meta name="claude:search" content="Portfólio pessoal de um desenvolvedor Full Stack de Manaus. Mostra experiência com Node.js, NestJS, C#, Angular, React e Python, projetos de IA e logística, prêmios de hackathon e links para GitHub e LinkedIn. Visual inspirado em rastreamento de contêineres, com tema claro e escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--panel:#fff;--ink:#14213d;--mute:#4d5a6e;--line:#c9d1d6;--blue:#1f4e8c;--sig:#e8a900;--on-sig:#14213d;
+--f:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1828;--panel:#13233a;--ink:#e9eef5;--mute:#9fb0c6;--line:#27405f;--blue:#7fb0ee;--sig:#f2b705;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1828;--panel:#13233a;--ink:#e9eef5;--mute:#9fb0c6;--line:#27405f;--blue:#7fb0ee;--sig:#f2b705;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f)}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.95rem}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}
+button.theme{font:inherit;font-size:.9rem;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.35rem .8rem;cursor:pointer}
+.hero{padding:3.5rem 0 2.5rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 1.2rem;max-width:12ch}
+.hero p.lead{font-size:1.25rem;max-width:34rem;color:var(--mute);margin:0 0 1.4rem}
+.hero code{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem;font:500 .95rem ui-monospace,Menlo,Consolas,monospace}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{display:inline-block;padding:.65rem 1.1rem;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--sig);border-color:var(--sig);color:var(--on-sig)}
+.route{list-style:none;margin:2.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.route::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:2px dashed var(--line)}
+.route li{position:relative;padding-top:2rem;padding-right:.8rem;font-size:.92rem;color:var(--mute)}
+.route li::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.route li.now::before{background:var(--sig);border-color:var(--sig);box-shadow:0 0 0 0 var(--sig);animation:ping 2s infinite}
+.route b{display:block;color:var(--ink);font-size:1rem}
+.route time{display:block;font-size:.82rem}
+@keyframes ping{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.route li.now::before{animation:none}html{scroll-behavior:auto}}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font-size:1.9rem;letter-spacing:-.02em;margin:0 0 1.4rem;font-weight:800}
+.proj{display:grid;grid-template-columns:9rem 1fr;gap:.4rem 1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.proj h3{margin:0;font-size:1.1rem}
+.proj p{margin:0;color:var(--mute)}
+.proj.feat{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--sig);border-radius:8px;padding:1.3rem;margin-bottom:.6rem}
+.proj.feat p{color:var(--ink)}
+.tag{font-size:.8rem;font-weight:600;color:var(--on-sig);background:var(--sig);border-radius:4px;padding:.1rem .45rem;margin-left:.4rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}
+.stack dt{font-weight:600;margin-top:.9rem}.stack dd{margin:0;color:var(--mute)}
+.tl{border-left:2px solid var(--line);padding-left:1.2rem;margin:0}
+.tl h3{margin:0;font-size:1.1rem}.tl small{color:var(--mute)}.tl p{margin:.3rem 0 1.4rem;color:var(--mute)}
+.gh{display:flex;gap:2.2rem;flex-wrap:wrap;margin:0 0 1.5rem}
+.gh div{font-size:.95rem;color:var(--mute)}.gh strong{display:block;font-size:2rem;line-height:1;color:var(--ink)}
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+.repos a{display:block;padding:.9rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}
+.repos a:hover{border-color:var(--blue)}.repos span{display:block;font-size:.85rem;color:var(--mute)}
+.note{font-size:.85rem;color:var(--mute);margin-top:1rem}
+.contact a{display:block;font-size:1.3rem;font-weight:600;margin:.3rem 0;width:fit-content}
+footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+.pj{border-bottom:1px solid var(--line)}
+.pj summary{display:grid;grid-template-columns:9rem 1fr 1.5rem;gap:.4rem 1.5rem;padding:1.1rem 0;cursor:pointer;list-style:none;align-items:baseline}
+.pj summary::-webkit-details-marker{display:none}
+.pj summary::after{content:"+";grid-column:3;grid-row:1;text-align:right;font-weight:600;color:var(--blue)}
+.pj[open] summary::after{content:"−"}
+.pj .n{font-weight:800;font-size:1.1rem}.pj .s{color:var(--mute)}
+.pj dl{display:grid;grid-template-columns:9rem 1fr;gap:.6rem 1.5rem;margin:0 0 1.3rem}
+.pj dt{font-weight:600}.pj dd{margin:0;color:var(--mute)}
+.pj.feat{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--sig);border-radius:8px;padding:0 1.3rem;margin-bottom:.6rem}
+.pj.feat dd{color:var(--ink)}
+.sub{color:var(--mute);margin:-.8rem 0 1.2rem;max-width:40rem}
+@media (max-width:680px){
+.pj summary{grid-template-columns:1fr 1.4rem}.pj .s{grid-column:1}.pj summary::after{grid-column:2}
+.pj dl{grid-template-columns:1fr;gap:.1rem}.pj dd{margin-bottom:.7rem}
+.proj{grid-template-columns:1fr}
+.route{grid-template-columns:1fr;gap:1.2rem;padding-left:0}
+.route::before{left:9px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line)}
+.route li{padding:0 0 0 2.2rem}.route li::before{top:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#carreira">Carreira</a><a href="#github">GitHub</a><a href="#contato">Contato</a></nav>
+<button class="theme" id="theme" type="button" aria-label="Alternar tema">Tema</button>
+</header>
+
+<main>
+<div class="hero">
+<h1>Luiz Fernando Pinagé</h1>
+<p class="lead">Desenvolvedor Full Stack em Manaus. Construo APIs, microserviços e sistemas web para indústria, logística e segurança pública, e hoje coloco IA para prever a chegada de contêineres.</p>
+<code>( )=&gt;{console.log('Olá, sou Fernando')}</code>
+<div class="cta"><a class="btn main" href="#contato">Falar comigo</a><a class="btn" href="https://github.com/Fernandopinage" rel="noopener">Ver GitHub</a></div>
+
+<ol class="route" aria-label="Trajetória profissional">
+<li><time>jul/2020</time><b>Progride MKT</b>Full stack em PHP e MySQL</li>
+<li><time>2021</time><b>Hackathons</b>1º lugar Prefeitura de Manaus, 2º lugar Samsung</li>
+<li><time>fev/2022</time><b>Venturus</b>NestJS, C#, Angular, AWS e Azure</li>
+<li class="now"><time>agora</time><b>Columbus</b>React, Python e IA em rastreio de contêineres</li>
+</ol>
+</div>
+
+<section id="projetos">
+<h2>Projetos na Venturus</h2>
+<p class="sub">Sete projetos desde 2022, de IA e logística a indústria e segurança pública. Toque em um projeto para ver o desafio, a solução e as tecnologias.</p>
+<details class="pj feat" open><summary><span class="n">Columbus<span class="tag">atual</span></span><span class="s">Rastreio de contêineres com previsão de chegada por IA</span></summary><dl>
+<dt>Desafio</dt><dd>Acompanhar contêineres e saber quando cada um vai chegar, para dar previsibilidade à cadeia logística.</dd>
+<dt>O que construí</dt><dd>Aplicação web com front-end em React e back-end em Python, que rastreia os contêineres e usa modelos de IA para prever a data de chegada (ETA).</dd>
+<dt>Tecnologias</dt><dd>React, Python, Inteligência Artificial</dd></dl></details>
+<details class="pj"><summary><span class="n">KAIROS</span><span class="s">Alocação inteligente de pessoas no chão de fábrica</span></summary><dl>
+<dt>Desafio</dt><dd>Distribuir colaboradores nas linhas de produção conforme treinamentos, competências e classificações técnicas, sem sobrecarregar os mesmos postos.</dd>
+<dt>O que construí</dt><dd>Sistema baseado em IA que faz a alocação e usa métricas de rodízio de postos de trabalho.</dd>
+<dt>Resultado</dt><dd>Prevenção de lesões ocupacionais, melhor ergonomia e mais produtividade operacional.</dd>
+<dt>Tecnologias</dt><dd>Inteligência Artificial</dd></dl></details>
+<details class="pj"><summary><span class="n">GERFLOOR</span><span class="s">Gestão da linha de produção de máquinas de cartão</span></summary><dl>
+<dt>Desafio</dt><dd>Controlar e rastrear todo o processo produtivo das máquinas de cartão de crédito.</dd>
+<dt>O que construí</dt><dd>Sistema de gestão da linha de produção, com back-end em C# e front-end em Angular.</dd>
+<dt>Resultado</dt><dd>Mais controle e rastreabilidade em todas as etapas da produção.</dd>
+<dt>Tecnologias</dt><dd>C#, Visual Studio, Angular</dd></dl></details>
+<details class="pj"><summary><span class="n">GERSEK</span><span class="s">Testes do software embarcado das máquinas</span></summary><dl>
+<dt>Desafio</dt><dd>Garantir que o software embarcado nas máquinas de cartão funcione bem antes da produção em larga escala.</dd>
+<dt>O que construí</dt><dd>Plataforma desktop para testes funcionais e de qualidade do software embarcado.</dd>
+<dt>Resultado</dt><dd>Estabilidade e conformidade verificadas antes de a produção começar.</dd>
+<dt>Tecnologias</dt><dd>C#, Visual Studio (desktop)</dd></dl></details>
+<details class="pj"><summary><span class="n">PDMP</span><span class="s">Monitoramento de medidas cautelares com IoT</span></summary><dl>
+<dt>Desafio</dt><dd>Monitorar pessoas com medidas cautelares por meio de dispositivos IoT, com um sistema confiável.</dd>
+<dt>O que construí</dt><dd>APIs em NestJS para o monitoramento via dispositivos IoT.</dd>
+<dt>Resultado</dt><dd>Mais segurança e confiabilidade para o sistema.</dd>
+<dt>Tecnologias</dt><dd>NestJS, TypeScript, IoT</dd></dl></details>
+<details class="pj"><summary><span class="n">GMART</span><span class="s">Microserviços integrados ao Jira</span></summary><dl>
+<dt>Desafio</dt><dd>Gerir chamados e documentação de forma eficiente e escalável.</dd>
+<dt>O que construí</dt><dd>Microserviços seguindo Clean Architecture, com integração à API do Jira.</dd>
+<dt>Resultado</dt><dd>Mais eficiência operacional e escalabilidade.</dd>
+<dt>Tecnologias</dt><dd>Microserviços, Clean Architecture, API do Jira</dd></dl></details>
+<details class="pj"><summary><span class="n">SIRIUS</span><span class="s">Leitura em tempo real em mapas</span></summary><dl>
+<dt>Desafio</dt><dd>Exibir leituras em tempo real sobre mapas, com bom desempenho e boa usabilidade.</dd>
+<dt>O que construí</dt><dd>Back-end de uma API para leitura em tempo real, integrado a um front-end em Angular.</dd>
+<dt>Resultado</dt><dd>Alto desempenho e uma experiência de uso fluida.</dd>
+<dt>Tecnologias</dt><dd>API back-end, Angular</dd></dl></details>
+</section>
+
+<section id="stack">
+<h2>Stack</h2>
+<dl class="stack cols">
+<div><dt>Linguagens</dt><dd>TypeScript, JavaScript, C#, Python, PHP, SQL</dd><dt>Back-end</dt><dd>Node.js, NestJS, .NET, APIs REST, microserviços</dd></div>
+<div><dt>Front-end</dt><dd>Angular, React, HTML5, CSS3</dd><dt>Cloud e dados</dt><dd>AWS, Azure, DynamoDB, PostgreSQL, MySQL</dd></div>
+<div><dt>Práticas</dt><dd>Clean Architecture, SOLID, MVC, Git, Jira</dd><dt>Interesse</dt><dd>Segurança da informação</dd></div>
+</dl>
+</section>
+
+<section id="carreira">
+<h2>Carreira e formação</h2>
+<div class="cols">
+<div class="tl">
+<h3>Venturus</h3><small>Analista de Desenvolvimento Pleno · fev/2022 até hoje</small><p>Sistemas de IA, APIs e microserviços para clientes de indústria, logística e segurança pública.</p>
+<h3>Agência Progride MKT</h3><small>Desenvolvedor Full Stack Pleno · jul/2020 a fev/2021</small><p>E-commerce de gases com controle de estoque e logística, e um CRM interno sob medida.</p>
+</div>
+<div class="tl">
+<h3>Pós-Graduação em Banco de Dados</h3><small>FAMETRO · 2019 a 2021</small><p></p>
+<h3>Bacharelado em Ciência da Computação</h3><small>CIESA · 2014 a 2018</small><p></p>
+<h3>1º lugar, Manaus Visão Hack 2021</h3><small>Prefeitura de Manaus</small><p>Solução para divergências na emissão de notas fiscais.</p>
+<h3>2º lugar, Hack4Health 2021</h3><small>Samsung, Manaus Tech Hub</small><p>Acompanhamento de pessoas com apneia a partir de dados de smartwatches.</p>
+</div>
+</div>
+</section>
+
+<section id="github">
+<h2>No GitHub</h2>
+<div class="gh"><div><strong>54</strong>repositórios</div><div><strong>27</strong>seguidores</div><div><strong>11</strong>estrelas dadas</div><div><strong>Arctic Code Vault</strong>conquista de contribuidor</div></div>
+<div class="repos">
+<a href="https://github.com/Fernandopinage/clean-architecture-nestjs" rel="noopener">clean-architecture-nestjs<span>TypeScript</span></a>
+<a href="https://github.com/Fernandopinage/CLEAN-ARCHITECTURE-PROJECT" rel="noopener">CLEAN-ARCHITECTURE-PROJECT<span>TypeScript</span></a>
+<a href="https://github.com/Fernandopinage/API-REST-NODE" rel="noopener">API-REST-NODE<span>JavaScript</span></a>
+<a href="https://github.com/Fernandopinage/curso_em_video_python" rel="noopener">curso_em_video_python<span>Python</span></a>
+</div>
+<p class="note">Repositórios fixados no perfil público, vistos em dezembro de 2026.</p>
+</section>
+
+<section id="contato" class="contact">
+<h2>Contato</h2>
+<a href="mailto:luizfernandoluck@hotmail.com">luizfernandoluck@hotmail.com</a>
+<a href="tel:+5592993365256">(92) 99336-5256</a>
+<a href="https://www.linkedin.com/in/luiz-fernando-pinage-coutinho/" rel="noopener">LinkedIn</a>
+<a href="https://github.com/Fernandopinage" rel="noopener">GitHub</a>
+</section>
+</main>
+<footer>© <span id="y">2026</span> Luiz Fernando Pinagé Coutinho · Manaus, AM</footer>
+</div>
+<script>
+(function(){
+var root=document.documentElement,btn=document.getElementById('theme');
+function dark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+function label(){btn.textContent=dark()?'Tema claro':'Tema escuro'}
+btn.addEventListener('click',function(){var n=dark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label()});
+label();
+document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
